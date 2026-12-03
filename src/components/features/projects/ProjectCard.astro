@@ -11,6 +11,7 @@ const hasImage = !!project.image;
 const showImageArea = project.showImage !== false && hasImage;
 const hasVisitUrl = !!project.visitUrl;
 const hasSourceCode = !!project.sourceCode;
+const hasDemoVideo = !!project.demoVideo;
 
 const getStatusText = (status: string) => {
 	switch (status) {
@@ -100,7 +101,7 @@ const getStatusText = (status: string) => {
 		}
 
 		{
-			(hasVisitUrl || hasSourceCode) && (
+			(hasVisitUrl || hasDemoVideo || hasSourceCode) && (
 				<div class="flex gap-2">
 					{hasVisitUrl && (
 						<a
@@ -116,13 +117,32 @@ const getStatusText = (status: string) => {
 							{project.visitLabel ?? i18n(I18nKey.projectsVisit)}
 						</a>
 					)}
+					{hasDemoVideo && (
+						<a
+							href={project.demoVideo!}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-regular flex grow shrink-0 items-center justify-center gap-1 px-2 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
+						>
+							<Icon
+								name="material-symbols:play-arrow"
+								class="text-base w-4 h-4 shrink-0"
+							/>
+							演示视频
+						</a>
+					)}
 					{hasSourceCode && (
 						<a
 							href={project.sourceCode!}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="btn-regular flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
-							style={hasVisitUrl ? "" : "flex: 1;"}
+							class:list={[
+								"btn-regular flex items-center justify-center rounded-lg text-sm font-medium",
+								hasDemoVideo
+									? "grow shrink-0 gap-1 px-2 py-2 whitespace-nowrap"
+									: "gap-2 px-4 py-2",
+							]}
+							style={hasVisitUrl || hasDemoVideo ? "" : "flex: 1;"}
 						>
 							<Icon name="mdi:github" class="text-base w-4 h-4" />
 							{!hasVisitUrl && "GitHub"}
@@ -197,7 +217,7 @@ const getStatusText = (status: string) => {
 				{project.endDate && ` ~ ${project.endDate}`}
 			</p>
 
-			<div class="flex gap-2">
+			<div class:list={["flex gap-2", hasDemoVideo && "flex-wrap"]}>
 				{
 					hasVisitUrl && (
 						<a
@@ -208,6 +228,19 @@ const getStatusText = (status: string) => {
 						>
 							<Icon name="material-symbols:open-in-new" class="text-base w-4 h-4" />
 							{project.visitLabel ?? i18n(I18nKey.projectsVisit)}
+						</a>
+					)
+				}
+				{
+					hasDemoVideo && (
+						<a
+							href={project.demoVideo!}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-regular flex-1 flex items-center justify-center gap-1 px-2 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
+						>
+							<Icon name="material-symbols:play-arrow" class="text-base w-4 h-4 shrink-0" />
+							演示视频
 						</a>
 					)
 				}

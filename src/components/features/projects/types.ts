@@ -12,6 +12,7 @@ export interface Project {
 	sourceCode?: string;
 	visitUrl?: string;
 	visitLabel?: string;
+	demoVideo?: string;
 	startDate: string;
 	endDate?: string;
 	featured?: boolean;
