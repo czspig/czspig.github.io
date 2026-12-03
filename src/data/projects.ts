@@ -13,6 +13,7 @@ export interface Project {
 	sourceCode?: string;
 	visitUrl?: string;
 	visitLabel?: string; // 访问按钮文字，默认「访问」
+	demoVideo?: string; // 演示视频，卡片和详情显示「演示视频」
 	startDate: string;
 	endDate?: string;
 	featured?: boolean;
@@ -44,6 +45,7 @@ export const projectsData: Project[] = [
 		status: "in-progress",
 		sourceCode: "https://github.com/czspig/czspig-product-critic",
 		visitUrl: "", // TODO: 上线后填入在线地址
+		demoVideo: "/assets/projects/product-demo-cut-vo-v3.mp4",
 		startDate: "2026-06-23",
 		featured: true,
 		tags: ["AI", "产品评审"],
