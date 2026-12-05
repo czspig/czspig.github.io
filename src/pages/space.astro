@@ -1,0 +1,475 @@
+---
+import { getSpacePayload } from "@/space/data";
+import "@/space/space.css";
+
+const payload = await getSpacePayload();
+const payloadJson = JSON.stringify(payload).replaceAll("</", "<\\/");
+---
+
+<!doctype html>
+<html lang="zh-CN" data-cosmos-theme="killua">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{payload.profile.name} · 星穹空间 | {payload.profile.subtitle}</title>
+		<meta
+			name="description"
+			content="czspig 的 3D 星穹交互空间 —— Lusion 风格实时 WebGL 宇宙、精选造物、追番、相册、文章与时间胶囊。"
+		/>
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+		<script is:inline>
+			if (new URLSearchParams(window.location.search).get("embed") === "1") {
+				document.documentElement.classList.add("is-embed");
+			}
+		</script>
+	</head>
+	<body>
+		<!-- Fullscreen Real-Time 3D Starry Cosmos Canvas -->
+		<canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+		<div class="cosmos-vignette" aria-hidden="true"></div>
+
+		<!-- Lusion-style Preloader -->
+		<div id="preloader" class="preloader" aria-hidden="true">
+			<div id="preloader-count" class="preloader-count">00</div>
+			<div class="preloader-bar">
+				<div id="preloader-fill" class="preloader-bar-fill"></div>
+			</div>
+			<div class="preloader-sub">CZSPIG · GODSPEED COSMOS INITIALIZING</div>
+		</div>
+
+		<!-- Custom Magnetic Cosmic Cursor -->
+		<div id="cosmos-cursor" class="cosmos-cursor" aria-hidden="true">
+			<div id="cursor-dot" class="cursor-dot"></div>
+			<div id="cursor-ring" class="cursor-ring">
+				<span id="cursor-ring-label" class="cursor-ring-label">VIEW</span>
+			</div>
+		</div>
+
+		<!-- Cinema Top Header -->
+		<header class="space-header">
+			<a href="#act-hero" class="brand-mark" data-cursor="HOME">
+				<span class="brand-orb"></span>
+				<span>CZSPIG // COSMOS</span>
+			</a>
+			<div class="header-actions">
+				<button
+					type="button"
+					class="lusion-pill"
+					id="header-theme-quick"
+					data-set-theme="killua"
+					style="display:none;"
+				></button>
+				<a href="/archive/" class="lusion-pill" data-no-swup data-cursor="ARCHIVE">
+					<span class="pill-slot">
+						<span>文章归档</span>
+						<span>文章归档</span>
+					</span>
+				</a>
+				<button
+					type="button"
+					id="menu-toggle-btn"
+					class="lusion-pill lusion-pill--primary"
+					data-cursor="MENU"
+				>
+					<span class="pill-dot"></span>
+					<span class="pill-slot">
+						<span>MENU</span>
+						<span>星图导航</span>
+					</span>
+				</button>
+			</div>
+		</header>
+
+		<!-- Left Cinema Scroll Progress Rail -->
+		<nav class="scroll-rail" aria-label="章节导航">
+			<button type="button" class="rail-dot is-active" data-target="act-hero" data-label="01 星穹" aria-label="第一幕：星穹"></button>
+			<button type="button" class="rail-dot" data-target="act-manifesto" data-label="02 星核" aria-label="第二幕：星核"></button>
+			<button type="button" class="rail-dot" data-target="act-works" data-label="03 造物" aria-label="第三幕：造物"></button>
+			<button type="button" class="rail-dot" data-target="act-orbit" data-label="04 星轨" aria-label="第四幕：星轨"></button>
+			<button type="button" class="rail-dot" data-target="act-capsule" data-label="05 胶囊" aria-label="第五幕：时间胶囊"></button>
+		</nav>
+
+		<!-- Main 5-Act Scroll Journey -->
+		<main class="space-main">
+			<!-- ACT 1: HERO COSMOS -->
+			<section id="act-hero" data-act="act-hero" class="act act-hero">
+				<div class="hero-badge">
+					<span>⚡</span>
+					<span>{payload.profile.subtitle} · INTERACTIVE 3D SPACE</span>
+				</div>
+				<h1 class="hero-title">
+					<span class="line-glow">CZSPIG</span>
+					<span>STARLIGHT LAB</span>
+				</h1>
+				<p class="hero-sub">
+					{payload.profile.bio} —— 在深空星海里收集实时渲染、AI 实验、古典艺术重绘、{payload.stats.anime} 部番剧与写给未来的时间胶囊。
+				</p>
+				<div class="hero-cta-row">
+					<a href="#act-works" class="lusion-pill lusion-pill--primary" data-cursor="EXPLORE">
+						<span class="pill-dot"></span>
+						<span class="pill-slot">
+							<span>探索 {payload.stats.projects} 个造物</span>
+							<span>进入精选作品</span>
+						</span>
+					</a>
+					<a href="#act-orbit" class="lusion-pill" data-cursor="ORBIT">
+						<span class="pill-slot">
+							<span>漫游 3D 星轨典藏</span>
+							<span>文章 · 追番 · 相册</span>
+						</span>
+					</a>
+				</div>
+
+				<div class="hero-hud-bottom">
+					<div class="scroll-cue">
+						<span class="scroll-cue-line"></span>
+						<span>SCROLL TO WARP · 向下滚动进入星海</span>
+					</div>
+					<div>移动鼠标拨动 3D 雕塑 · 点击空白释放雷光脉冲</div>
+				</div>
+			</section>
+
+			<!-- ACT 2: MANIFESTO & LIQUID NEBULA CORE -->
+			<section id="act-manifesto" data-act="act-manifesto" class="act act-manifesto">
+				<div class="manifesto-grid">
+					<div class="reveal">
+						<div class="eyebrow">ACT 02 / PERSONAL OBSERVATORY</div>
+						<h2 class="manifesto-heading">
+							用代码与 <em>AI</em> 编织<br />
+							属于自己的 <em>数字宇宙</em>
+						</h2>
+						<p class="hero-sub" style="margin:1.35rem 0 0;text-align:left;max-width:560px;">
+							这里既是技术与产品实验场，也是二次元与古典艺术的交汇点。从可走动的实时油画、虚拟美术馆、西斯廷天顶画重绘，到与模型共同封存的 2026 时间胶囊——所有奇思妙想都在同一片星空下运转。
+						</p>
+
+						<div class="quote-box">
+							<p id="quote-text" class="quote-text" style="transition:opacity 0.2s ease;">
+								{payload.profile.quotes[0]}
+							</p>
+							<button
+								type="button"
+								id="quote-next"
+								class="quote-next"
+								title="换一句台词"
+								aria-label="换一句台词"
+								data-cursor="NEXT"
+							>
+								↻
+							</button>
+						</div>
+
+						<div class="stats-strip">
+							<div class="stat-card">
+								<div class="stat-num">{payload.stats.projects}</div>
+								<div class="stat-label">精选造物</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-num">{payload.stats.posts}</div>
+								<div class="stat-label">博客文章</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-num">{payload.stats.anime}</div>
+								<div class="stat-label">追番足迹</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-num">{payload.stats.photos}</div>
+								<div class="stat-label">光影藏品</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="manifesto-spacer reveal">
+						<div class="core-caption">REAL-TIME GLSL LIQUID NEBULA CORE</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ACT 3: FEATURED WORKS (LUSION STAGGERED GALLERY) -->
+			<section id="act-works" data-act="act-works" class="act act-works">
+				<div class="section-head reveal">
+					<div>
+						<div class="eyebrow">ACT 03 / SELECTED CREATIONS</div>
+						<h2 class="section-title">造物星群</h2>
+					</div>
+					<p class="section-desc">
+						实时 WebGL 渲染、AI 艺术重绘、多智能体博弈与效率工具。点击任意星群卡片展开完整档案与在线体验入口。
+					</p>
+				</div>
+
+				<div class="works-grid">
+					{
+						payload.projects.map((project, index) => (
+							<article
+								class="work-card reveal"
+								data-project-id={project.id}
+								data-cursor="EXPLORE"
+							>
+								<div class="work-media">
+									<img
+										src={project.image}
+										alt={project.title}
+										loading="lazy"
+										decoding="async"
+									/>
+									<div class="work-media-sheen" />
+									<span class="work-index">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+								</div>
+								<div class="work-body">
+									<div class="work-meta">
+										<span>{project.startDate}</span>
+										<span>{project.visitUrl ? "LIVE EXPERIENCE ↗" : project.category.toUpperCase()}</span>
+									</div>
+									<h3 class="work-title">{project.title}</h3>
+									<p class="work-desc">{project.description}</p>
+									<div class="work-tags">
+										{project.techStack.slice(0, 4).map((tech) => (
+											<span class="chip">{tech}</span>
+										))}
+									</div>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- ACT 4: 3D ORBITAL ARCHIVE CAROUSEL -->
+			<section id="act-orbit" data-act="act-orbit" class="act act-orbit">
+				<div class="section-head reveal">
+					<div>
+						<div class="eyebrow">ACT 04 / 3D ORBITAL ARCHIVE</div>
+						<h2 class="section-title">环行星轨典藏</h2>
+					</div>
+					<p class="section-desc">
+						左右拖拽、点击相邻卡片或检索关键词，在三维弧形星轨中自由浏览全部文章、{payload.stats.anime} 部追番、{payload.stats.albums} 组相册与日常随记。
+					</p>
+				</div>
+
+				<div class="orbit-tabs reveal">
+					<div class="orbit-tab-group" role="tablist">
+						<button type="button" class="orbit-tab is-active" data-orbit-tab="posts" data-cursor="TAB">
+							文章 ({payload.stats.posts})
+						</button>
+						<button type="button" class="orbit-tab" data-orbit-tab="anime" data-cursor="TAB">
+							追番 ({payload.stats.anime})
+						</button>
+						<button type="button" class="orbit-tab" data-orbit-tab="albums" data-cursor="TAB">
+							相册 ({payload.stats.albums})
+						</button>
+						<button type="button" class="orbit-tab" data-orbit-tab="diary" data-cursor="TAB">
+							日记 ({payload.diary.length})
+						</button>
+					</div>
+
+					<div class="orbit-controls">
+						<input
+							id="orbit-search"
+							class="orbit-search"
+							type="search"
+							placeholder="检索标题 / 标签..."
+							aria-label="检索星轨内容"
+						/>
+						<button type="button" id="orbit-prev" class="orbit-arrow" aria-label="上一张" data-cursor="PREV">←</button>
+						<button type="button" id="orbit-next" class="orbit-arrow" aria-label="下一张" data-cursor="NEXT">→</button>
+					</div>
+				</div>
+
+				<div id="orbit-stage" class="orbit-stage reveal" data-cursor="DRAG">
+					<div id="orbit-track" class="orbit-track"></div>
+				</div>
+
+				<div class="orbit-status-bar">
+					<span id="orbit-status">01 / {String(payload.stats.posts).padStart(2, "0")}</span>
+					<div style="display:flex;gap:1rem;">
+						<a href="/archive/" data-no-swup>全部文章 ↗</a>
+						<a href="/anime/" data-no-swup>全部追番 ↗</a>
+						<a href="/albums/" data-no-swup>全部相册 ↗</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- ACT 5: TIME CAPSULE & COSMIC PLAYGROUND CONSOLE -->
+			<section id="act-capsule" data-act="act-capsule" class="act act-capsule">
+				<div class="capsule-grid">
+					<div class="capsule-panel reveal">
+						<div class="eyebrow">ACT 05 / WORLDLINE TIME CAPSULE</div>
+						<div class="capsule-dates">
+							<span>{payload.capsule.sealedAt}</span>
+							<span>→</span>
+							<span>{payload.capsule.openAt}</span>
+							<span class="chip" id="capsule-countdown">封存中</span>
+						</div>
+						<h2 class="section-title" style="font-size:clamp(1.85rem,3.6vw,3rem);">
+							2026 模型时间胶囊
+						</h2>
+						<p class="drawer-desc" style="margin-top:0.9rem;">
+							由 {payload.capsule.model} 整理封存，记录四家前沿 AI 模型共 {payload.capsule.releaseCount} 次里程碑发布，以及写给一年后的信：「{payload.capsule.excerpt}」
+						</p>
+
+						<div class="capsule-vendors">
+							{
+								payload.capsule.vendors.map((v) => (
+									<div class="vendor-pill">
+										<div class="vendor-name">
+											<span class="vendor-dot" style={`background:${v.color};box-shadow:0 0 8px ${v.color};`} />
+											<span>{v.name}</span>
+										</div>
+										<div class="vendor-latest">{v.latest}</div>
+									</div>
+								))
+							}
+						</div>
+
+						<div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+							<a href="/capsule/" class="lusion-pill lusion-pill--primary" data-no-swup data-cursor="OPEN">
+								<span class="pill-dot"></span>
+								<span class="pill-slot">
+									<span>开启完整时间胶囊</span>
+									<span>查看 2026 封存档案</span>
+								</span>
+							</a>
+							<a href="/about/" class="lusion-pill" data-no-swup data-cursor="ABOUT">
+								<span class="pill-slot">
+									<span>关于 czspig</span>
+									<span>关于 czspig</span>
+								</span>
+							</a>
+						</div>
+					</div>
+
+					<div class="manifesto-spacer reveal">
+						<div class="core-caption">GYROSCOPIC WORLDLINE SATELLITE</div>
+					</div>
+				</div>
+
+				<!-- Interactive Cosmic Console -->
+				<div class="cosmic-console reveal">
+					<div class="console-group">
+						<span class="console-label">星穹配色</span>
+						<button type="button" class="console-btn is-active" data-set-theme="killua" data-cursor="THEME">
+							⚡ 奇犽雷光蓝
+						</button>
+						<button type="button" class="console-btn" data-set-theme="steins" data-cursor="THEME">
+							⏳ 世界线辉光琥珀
+						</button>
+						<button type="button" class="console-btn" data-set-theme="aurora" data-cursor="THEME">
+							✦ 极光银白
+						</button>
+					</div>
+
+					<div class="console-group">
+						<span class="console-label">3D 物理</span>
+						<button type="button" class="console-btn is-active" data-set-physics="repulse" data-cursor="MODE">
+							斥力排开
+						</button>
+						<button type="button" class="console-btn" data-set-physics="attract" data-cursor="MODE">
+							奇点吸引
+						</button>
+						<button type="button" id="toggle-eco-btn" class="console-btn" data-cursor="ECO">
+							省电档：关闭
+						</button>
+					</div>
+				</div>
+
+				<footer class="space-footer">
+					<div>
+						© {new Date().getFullYear()} {payload.profile.name} · 自 {payload.profile.siteStartDate} 起航于星海
+					</div>
+					<div class="footer-links">
+						<a href="/" data-no-swup>经典首页</a>
+						<a href="/projects/" data-no-swup>项目列表</a>
+						<a href="/anime/" data-no-swup>追番墙</a>
+						<a href="/albums/" data-no-swup>相册馆</a>
+						<a href="/capsule/" data-no-swup>时间胶囊</a>
+					</div>
+				</footer>
+			</section>
+		</main>
+
+		<!-- Fullscreen Navigation Overlay -->
+		<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="星图导航">
+			<div class="menu-inner">
+				<nav class="menu-nav">
+					<a href="#act-hero" class="menu-link"><small>01</small><span>星穹序幕</span></a>
+					<a href="#act-manifesto" class="menu-link"><small>02</small><span>液态星核</span></a>
+					<a href="#act-works" class="menu-link"><small>03</small><span>造物星群</span></a>
+					<a href="#act-orbit" class="menu-link"><small>04</small><span>星轨典藏</span></a>
+					<a href="#act-capsule" class="menu-link"><small>05</small><span>时间胶囊</span></a>
+				</nav>
+				<div class="menu-side">
+					<div>
+						<div class="eyebrow">CLASSIC BLOG ROUTES</div>
+						<div class="menu-sublinks">
+							<a href="/" data-no-swup>经典博客首页 ↗</a>
+							<a href="/archive/" data-no-swup>全部文章归档 ({payload.stats.posts}) ↗</a>
+							<a href="/projects/" data-no-swup>项目展示页 ({payload.stats.projects}) ↗</a>
+							<a href="/anime/" data-no-swup>追番目录 ({payload.stats.anime}) ↗</a>
+							<a href="/albums/" data-no-swup>相册画廊 ({payload.stats.albums}) ↗</a>
+							<a href="/diary/" data-no-swup>生活日记 ↗</a>
+							<a href="/capsule/" data-no-swup>2026 AI 时间胶囊 ↗</a>
+							<a href="/about/" data-no-swup>关于我 ↗</a>
+						</div>
+					</div>
+					<button type="button" id="menu-close-btn" class="lusion-pill" style="align-self:flex-start;margin-top:2rem;">
+						<span class="pill-slot">
+							<span>关闭星图 (ESC)</span>
+							<span>关闭星图</span>
+						</span>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Slide-over Detail Drawer (Projects & Anime) -->
+		<div id="drawer-backdrop" class="drawer-backdrop"></div>
+		<aside id="detail-drawer" class="detail-drawer" aria-label="详情面板">
+			<button type="button" id="drawer-close" class="drawer-close" aria-label="关闭详情">✕</button>
+			<div id="drawer-body"></div>
+		</aside>
+
+		<!-- Fullscreen Album Lightbox -->
+		<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="相册画廊">
+			<div class="lightbox-top">
+				<div>
+					<div id="lightbox-title" style="font-weight:600;font-size:1rem;"></div>
+					<div id="lightbox-counter" style="font-family:ui-monospace,monospace;font-size:0.75rem;color:var(--c-glow);"></div>
+				</div>
+				<div style="display:flex;gap:0.55rem;">
+					<button type="button" id="lightbox-prev" class="orbit-arrow" aria-label="上一张">←</button>
+					<button type="button" id="lightbox-next" class="orbit-arrow" aria-label="下一张">→</button>
+					<button type="button" id="lightbox-close" class="orbit-arrow" aria-label="关闭灯箱">✕</button>
+				</div>
+			</div>
+			<div class="lightbox-stage">
+				<img id="lightbox-img" src="" alt="" />
+			</div>
+			<div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+		</div>
+
+		<!-- Bottom-Right Fixed One-Click Return to Classic Blog -->
+		<button
+			type="button"
+			id="return-classic-btn"
+			class="return-classic-fab"
+			title="一键切回经典博客"
+			data-cursor="CLASSIC"
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+				<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+			</svg>
+			<span>返回经典博客</span>
+		</button>
+
+		<!-- Embedded Live Blog Payload -->
+		<script id="space-payload" type="application/json" set:html={payloadJson} />
+
+		<!-- Dedicated 3D Space Client Bundle (Only loaded on /space/) -->
+		<script>
+			import "../space/spaceClient";
+		</script>
+	</body>
+</html>

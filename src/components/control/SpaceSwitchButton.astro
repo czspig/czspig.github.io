@@ -1,0 +1,194 @@
+---
+// 一键切换到 3D 星穹空间的悬浮按钮（集成于右下角 FAB 组，零 WebGL 负担）
+---
+
+<div
+	id="space-switch-btn"
+	class="space-switch-fab"
+	role="button"
+	tabindex="0"
+	aria-label="切换到 3D 星穹空间"
+	title="切换到 3D 星穹空间"
+	data-no-swup
+>
+	<span class="space-switch-tooltip" aria-hidden="true">星穹 3D</span>
+	<span class="space-switch-glow" aria-hidden="true"></span>
+	<svg
+		class="space-switch-icon"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.75"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<ellipse cx="12" cy="12" rx="9.2" ry="3.8" transform="rotate(-28 12 12)" />
+		<path d="M12 4.2l1.35 3.65L17 9.2l-3.65 1.35L12 14.2l-1.35-3.65L7 9.2l3.65-1.35L12 4.2z" fill="currentColor" stroke="none" />
+		<circle cx="17.8" cy="16.2" r="1.25" fill="currentColor" stroke="none" />
+	</svg>
+</div>
+
+<style>
+	.space-switch-fab {
+		position: relative;
+		width: var(--fab-button-size, 3rem);
+		height: var(--fab-button-size, 3rem);
+		border-radius: 1rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		color: #9be7ff;
+		background: linear-gradient(145deg, #0b1230 0%, #172359 55%, #2b3595 100%);
+		border: 1px solid rgba(124, 232, 255, 0.45);
+		box-shadow:
+			0 6px 20px rgba(24, 48, 145, 0.35),
+			inset 0 0 12px rgba(124, 232, 255, 0.22);
+		transition:
+			transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.28s ease,
+			border-color 0.28s ease;
+		flex-shrink: 0;
+		user-select: none;
+	}
+
+	.space-switch-glow {
+		position: absolute;
+		inset: -2px;
+		border-radius: inherit;
+		background: radial-gradient(circle at 30% 25%, rgba(124, 232, 255, 0.45), transparent 65%);
+		opacity: 0.7;
+		pointer-events: none;
+		animation: spaceFabBreath 3.2s ease-in-out infinite;
+	}
+
+	@keyframes spaceFabBreath {
+		0%, 100% { opacity: 0.45; }
+		50% { opacity: 0.95; }
+	}
+
+	.space-switch-icon {
+		position: relative;
+		z-index: 1;
+		width: 1.42rem;
+		height: 1.42rem;
+		transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.space-switch-tooltip {
+		position: absolute;
+		right: calc(100% + 0.65rem);
+		top: 50%;
+		transform: translateY(-50%) translateX(6px);
+		padding: 0.34rem 0.72rem;
+		border-radius: 999px;
+		background: rgba(6, 11, 30, 0.88);
+		border: 1px solid rgba(124, 232, 255, 0.38);
+		color: #e9f5ff;
+		font-size: 0.74rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		backdrop-filter: blur(10px);
+		box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+		transition:
+			opacity 0.22s ease,
+			transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.space-switch-fab:hover {
+		transform: translateY(-2px) scale(1.05);
+		border-color: #7ce8ff;
+		box-shadow:
+			0 10px 28px rgba(41, 82, 255, 0.5),
+			0 0 22px rgba(124, 232, 255, 0.42);
+	}
+
+	.space-switch-fab:hover .space-switch-icon {
+		transform: rotate(22deg) scale(1.08);
+	}
+
+	.space-switch-fab:hover .space-switch-tooltip,
+	.space-switch-fab:focus-visible .space-switch-tooltip {
+		opacity: 1;
+		transform: translateY(-50%) translateX(0);
+	}
+
+	.space-switch-fab:active {
+		transform: scale(0.93);
+	}
+
+	@media (max-width: 768px) {
+		.space-switch-fab {
+			border-radius: 0.75rem;
+		}
+		.space-switch-icon {
+			width: 1.3rem;
+			height: 1.3rem;
+		}
+		.space-switch-tooltip {
+			display: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.space-switch-fab {
+			border-radius: 0.5rem;
+		}
+		.space-switch-icon {
+			width: 1.18rem;
+			height: 1.18rem;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		function launchCosmosSpace() {
+			try {
+				const current = window.location.pathname + window.location.search;
+				if (current && !current.startsWith("/space")) {
+					sessionStorage.setItem("czspig:classic-return", current);
+				}
+			} catch {
+				// ignore storage restrictions
+			}
+
+			// Brief cinema warp veil before entering /space/
+			let veil = document.getElementById("czspig-space-warp-veil");
+			if (!veil) {
+				veil = document.createElement("div");
+				veil.id = "czspig-space-warp-veil";
+				veil.style.cssText =
+					"position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at center,#12225e 0%,#030510 72%);opacity:0;pointer-events:none;transition:opacity 0.26s ease;";
+				document.body.appendChild(veil);
+			}
+			requestAnimationFrame(() => {
+				if (veil) veil.style.opacity = "1";
+			});
+			setTimeout(() => {
+				window.location.href = "/space/";
+			}, 220);
+		}
+
+		function bindSpaceSwitch() {
+			const btn = document.getElementById("space-switch-btn");
+			if (!btn || btn.dataset.bound === "1") return;
+			btn.dataset.bound = "1";
+			btn.addEventListener("click", launchCosmosSpace);
+			btn.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					launchCosmosSpace();
+				}
+			});
+		}
+
+		bindSpaceSwitch();
+		document.addEventListener("astro:page-load", bindSpaceSwitch);
+		document.addEventListener("swup:contentReplaced", bindSpaceSwitch);
+	})();
+</script>

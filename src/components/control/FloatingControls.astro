@@ -6,6 +6,7 @@ import FloatingTOC from "../features/toc/FloatingTOC.astro";
 import BackToHome from "./BackToHome.astro";
 import BackToTop from "./BackToTop.astro";
 import MusicFabButton from "./MusicFabButton.svelte";
+import SpaceSwitchButton from "./SpaceSwitchButton.astro";
 
 interface Props {
 	headings?: MarkdownHeading[];
@@ -15,6 +16,9 @@ const { headings = [] } = Astro.props;
 ---
 
 <div class="floating-controls-container">
+	<div class="floating-control-item" data-control-key="space">
+		<SpaceSwitchButton />
+	</div>
 	{
 		musicPlayerConfig.enable &&
 			musicPlayerConfig.showFloatingPlayer &&

@@ -1,0 +1,18 @@
+---
+import CategoryBar from "@components/features/posts/CategoryBar.astro";
+import HomeSpaceEmbed from "@components/features/space/HomeSpaceEmbed.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+import { siteConfig } from "../config";
+import { getSortedPosts } from "../utils/content-utils";
+import { initPostIdMap } from "../utils/permalink-utils";
+
+const showCategoryBar = siteConfig.postListLayout.categoryBar?.enable ?? false;
+const allBlogPosts = await getSortedPosts();
+initPostIdMap(allBlogPosts);
+---
+
+<MainGridLayout>
+	{showCategoryBar && <CategoryBar />}
+	<HomeSpaceEmbed />
+</MainGridLayout>

@@ -1,0 +1,365 @@
+---
+import { getSpacePayload } from "@/space/data";
+import { url } from "@/utils/url-utils";
+
+const payload = await getSpacePayload();
+const spaceUrl = url("/space/");
+const articlesUrl = url("/articles/");
+
+const actPortals = [
+	{
+		num: "01",
+		title: "造物星群",
+		meta: `${payload.stats.projects} 个精选作品`,
+		desc: "实时油画、虚拟美术馆、新创世纪、时祷书、AI 雅典学院等",
+		href: `${spaceUrl}#act-works`,
+	},
+	{
+		num: "02",
+		title: "3D 环行星轨典藏",
+		meta: `${payload.stats.anime} 追番 · ${payload.stats.albums} 相册`,
+		desc: "在三维弧形轨道中拖拽浏览文章、追番墙、光影暗房与日记",
+		href: `${spaceUrl}#act-orbit`,
+	},
+	{
+		num: "03",
+		title: "2026 模型时间胶囊",
+		meta: `${payload.capsule.sealedAt} → ${payload.capsule.openAt}`,
+		desc: `封存 ${payload.capsule.releaseCount} 次前沿模型发布与写给一年后的信`,
+		href: `${spaceUrl}#act-capsule`,
+	},
+	{
+		num: "04",
+		title: "液态星核与星穹控制台",
+		meta: "3 套星空配色 · 2 种 3D 物理",
+		desc: "切换雷光蓝 / 辉光琥珀 / 极光银白与斥力 / 奇点吸引玩法",
+		href: `${spaceUrl}#act-manifesto`,
+	},
+];
+---
+
+<section class="home-space-wrap onload-animation" aria-label="3D 星穹交互空间预览">
+	<!-- 主嵌入卡片：实时可互动 3D 星穹视窗 -->
+	<div class="card-base home-space-card overflow-hidden">
+		<div class="home-space-stage">
+			<iframe
+				src={`${spaceUrl}?embed=1`}
+				title="czspig 3D 星穹交互空间实时预览"
+				class="home-space-iframe"
+				loading="eager"
+				allow="accelerometer; gyroscope"
+			></iframe>
+
+			<a
+				href={spaceUrl}
+				data-no-swup
+				class="home-space-corner-cta"
+				onclick="try{sessionStorage.setItem('czspig:classic-return','/')}catch{}"
+			>
+				<span class="corner-dot"></span>
+				<span>进入完整 3D 空间</span>
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
+		<div class="home-space-bar">
+			<div class="home-space-bar-info">
+				<div class="home-space-bar-title">
+					<span class="bar-badge">3D LIVE</span>
+					<span>星穹 · 神速雷光交互空间</span>
+				</div>
+				<p class="home-space-bar-sub">
+					上方为实时 WebGL 星穹：可滑动鼠标拨动 3D 雕塑、点击空白放雷光脉冲，或点击进入完整五幕沉浸体验。
+				</p>
+			</div>
+			<div class="home-space-bar-actions">
+				<a
+					href={spaceUrl}
+					data-no-swup
+					class="home-space-btn-primary"
+					onclick="try{sessionStorage.setItem('czspig:classic-return','/')}catch{}"
+				>
+					<span>访问完整 3D 空间</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+				<a href={articlesUrl} class="home-space-btn-secondary">
+					<span>文章列表 ({payload.stats.posts})</span>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- 五幕星穹快捷直达卡片 -->
+	<div class="home-space-portals">
+		{
+			actPortals.map((item) => (
+				<a
+					href={item.href}
+					data-no-swup
+					class="card-base home-portal-card"
+					onclick="try{sessionStorage.setItem('czspig:classic-return','/')}catch{}"
+				>
+					<div class="portal-head">
+						<span class="portal-num">{item.num}</span>
+						<span class="portal-meta">{item.meta}</span>
+					</div>
+					<h3 class="portal-title">
+						<span>{item.title}</span>
+						<span class="portal-arrow" aria-hidden="true">↗</span>
+					</h3>
+					<p class="portal-desc">{item.desc}</p>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.home-space-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.home-space-card {
+		border-radius: var(--radius-large);
+		border: 1px solid rgba(99, 132, 255, 0.25);
+		box-shadow: 0 14px 36px rgba(15, 23, 62, 0.12);
+	}
+
+	:global(.dark) .home-space-card {
+		border-color: rgba(124, 232, 255, 0.22);
+		box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+	}
+
+	.home-space-stage {
+		position: relative;
+		width: 100%;
+		height: clamp(440px, 58vh, 560px);
+		background: radial-gradient(circle at 50% 35%, #111c4d 0%, #030510 75%);
+		overflow: hidden;
+	}
+
+	.home-space-iframe {
+		width: 100%;
+		height: 100%;
+		border: 0;
+		display: block;
+		background: #030510;
+	}
+
+	.home-space-corner-cta {
+		position: absolute;
+		top: 0.9rem;
+		right: 0.9rem;
+		z-index: 5;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.48rem 0.95rem;
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #fff;
+		background: linear-gradient(135deg, rgba(41, 82, 255, 0.88), rgba(124, 232, 255, 0.35));
+		border: 1px solid rgba(124, 232, 255, 0.55);
+		backdrop-filter: blur(12px);
+		box-shadow: 0 8px 24px rgba(18, 42, 138, 0.45);
+		transition:
+			transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.25s ease;
+	}
+
+	.home-space-corner-cta:hover {
+		transform: translateY(-2px) scale(1.03);
+		box-shadow: 0 12px 30px rgba(41, 82, 255, 0.6);
+	}
+
+	.corner-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 999px;
+		background: #7ce8ff;
+		box-shadow: 0 0 10px #7ce8ff;
+	}
+
+	.home-space-bar {
+		padding: 1.15rem 1.35rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		border-top: 1px solid var(--line-divider);
+	}
+
+	.home-space-bar-info {
+		flex: 1 1 260px;
+		min-width: 0;
+	}
+
+	.home-space-bar-title {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 1.02rem;
+		font-weight: 700;
+		color: var(--deep-text, var(--btn-content));
+	}
+
+	:global(.dark) .home-space-bar-title {
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.bar-badge {
+		padding: 0.14rem 0.5rem;
+		border-radius: 999px;
+		font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: #fff;
+		background: linear-gradient(135deg, #2952ff, #6c5ce7);
+	}
+
+	.home-space-bar-sub {
+		margin: 0.35rem 0 0;
+		font-size: 0.82rem;
+		line-height: 1.55;
+		color: var(--btn-content);
+		opacity: 0.72;
+	}
+
+	.home-space-bar-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		flex-shrink: 0;
+	}
+
+	.home-space-btn-primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.58rem 1.15rem;
+		border-radius: 0.75rem;
+		font-size: 0.84rem;
+		font-weight: 600;
+		color: #fff;
+		background: var(--primary);
+		box-shadow: 0 6px 18px rgba(41, 82, 255, 0.28);
+		transition:
+			transform 0.22s ease,
+			opacity 0.22s ease,
+			box-shadow 0.22s ease;
+	}
+
+	.home-space-btn-primary:hover {
+		transform: translateY(-1px);
+		opacity: 0.95;
+		box-shadow: 0 10px 24px rgba(41, 82, 255, 0.4);
+	}
+
+	.home-space-btn-secondary {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.56rem 1rem;
+		border-radius: 0.75rem;
+		font-size: 0.84rem;
+		font-weight: 500;
+		color: var(--btn-content);
+		border: 1.5px solid var(--line-divider);
+		transition:
+			border-color 0.22s ease,
+			color 0.22s ease;
+	}
+
+	.home-space-btn-secondary:hover {
+		border-color: var(--primary);
+		color: var(--primary);
+	}
+
+	.home-space-portals {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.85rem;
+	}
+
+	.home-portal-card {
+		padding: 1.05rem 1.15rem;
+		border-radius: var(--radius-large);
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		border: 1px solid var(--line-divider);
+		transition:
+			transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+
+	.home-portal-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--primary);
+		box-shadow: 0 10px 24px rgba(41, 82, 255, 0.12);
+	}
+
+	.portal-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+		font-size: 0.72rem;
+	}
+
+	.portal-num {
+		color: var(--primary);
+		font-weight: 700;
+		letter-spacing: 0.1em;
+	}
+
+	.portal-meta {
+		color: var(--btn-content);
+		opacity: 0.65;
+	}
+
+	.portal-title {
+		margin: 0.1rem 0 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 0.96rem;
+		font-weight: 700;
+		color: var(--btn-content);
+	}
+
+	.portal-arrow {
+		color: var(--primary);
+		transition: transform 0.22s ease;
+	}
+
+	.home-portal-card:hover .portal-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.portal-desc {
+		margin: 0;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--btn-content);
+		opacity: 0.72;
+	}
+
+	@media (max-width: 640px) {
+		.home-space-stage {
+			height: 410px;
+		}
+		.home-space-portals {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
