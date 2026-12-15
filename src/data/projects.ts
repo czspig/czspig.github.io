@@ -209,7 +209,7 @@ export const projectsData: Project[] = [
 		id: "czspig-ai-dorm",
 		title: "404 AI 娘宿舍",
 		description:
-			"把 Agentbluff 里的八位 AI 拟人形象（ChatGPT、Claude、DeepSeek、Gemini、Qwen、Kimi、Grok、GLM）单拎出来，住进一间复式 404 女子宿舍的电子合租观察手账。支持早八、午后、深夜赶 DDL、熄灯卧谈四套昼夜作息切换，以及全立绘与 Nano Banana 绘制的 Q 版萌图切换；可以戳戳互动、投喂零食触发 DeepSeek × Claude 橘蓝 CP 彩蛋，还能刷带伪弹幕的寝室小剧场、收集拍立得相册墙，并在寝室群里抛话题（支持离线趣味剧本与可选自定义 API 实时续写）。后续还会继续补充多套动作表情图。",
+			"把 Agentbluff 里的八位 AI 拟人形象（ChatGPT、Claude、DeepSeek、Gemini、Qwen、Kimi、Grok、GLM）单拎出来，住进一间复式 404 女子宿舍的电子合租观察手账。8 位室友均配有 Nano Banana 绘制的多套 Q 版动作与表情差分（也支持一键切回原版全立绘），支持早八、午后、深夜赶 DDL、熄灯卧谈四套昼夜作息自动换姿势；点击或投喂零食可实时切换表情动作并触发 DeepSeek × Claude 橘蓝 CP 彩蛋，还能刷带伪弹幕的寝室小剧场、收集拍立得相册墙，并在寝室群里抛话题（支持离线趣味剧本与可选自定义 API 实时续写）。",
 		image: "/assets/projects/czspig-ai-dorm.webp",
 		category: "web",
 		techStack: ["React", "Vite", "Nano Banana", "Web Audio"],
